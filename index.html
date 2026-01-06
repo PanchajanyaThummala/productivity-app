@@ -1,18 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Personalized productivity app for managing your daily schedule with time-blocking and task tracking">
+    <meta name="description"
+        content="Personalized productivity app for managing your daily schedule with time-blocking and task tracking">
     <title>My Productive Day - Personal Time Manager</title>
-    
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
     <!-- Header -->
     <header class="app-header">
@@ -21,6 +30,10 @@
             <div class="header-info">
                 <div class="current-date" id="currentDate"></div>
                 <div class="current-time" id="currentTime"></div>
+                <div class="sync-status" id="syncStatus">
+                    <span class="sync-icon">☁️</span>
+                    <span class="sync-text">Local</span>
+                </div>
             </div>
         </div>
         <div class="productivity-score">
@@ -31,7 +44,7 @@
 
     <!-- Main Container -->
     <main class="main-container">
-        
+
         <!-- Timeline Section -->
         <section class="timeline-section">
             <h2 class="section-title">Daily Timeline</h2>
@@ -105,6 +118,29 @@
         </div>
     </div>
 
+    <!-- PIN Entry Modal -->
+    <div class="pin-modal active" id="pinModal">
+        <div class="pin-content">
+            <h2 class="pin-title">🔗 Sync Across Devices</h2>
+            <p class="pin-description">Enter a 4-digit PIN to sync your progress across all devices. Use the same PIN on
+                your phone, laptop, and tablet!</p>
+
+            <div class="pin-input-container">
+                <input type="tel" maxlength="1" class="pin-digit" id="pin1" autocomplete="off">
+                <input type="tel" maxlength="1" class="pin-digit" id="pin2" autocomplete="off">
+                <input type="tel" maxlength="1" class="pin-digit" id="pin3" autocomplete="off">
+                <input type="tel" maxlength="1" class="pin-digit" id="pin4" autocomplete="off">
+            </div>
+
+            <button class="btn-primary btn-large" id="pinSubmit">Continue</button>
+
+            <div class="pin-footer">
+                <p class="pin-note">💡 No account needed! Just remember your PIN.</p>
+                <button class="btn-link" id="pinSkip">Skip for now (local only)</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Focus Mode Modal -->
     <div class="focus-modal" id="focusModal">
         <div class="focus-content">
@@ -132,6 +168,8 @@
         </div>
     </div>
 
+    <script src="firebase-sync.js"></script>
     <script src="app.js"></script>
 </body>
+
 </html>
