@@ -1,0 +1,19 @@
+{
+  "name": "my-productive-day",
+  "version": "1.0.0",
+  "description": "Personalized productivity web app with time-blocking and task tracking",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "deploy": "vercel"
+  },
+  "keywords": [
+    "productivity",
+    "time-blocking",
+    "task-management",
+    "focus-mode",
+    "daily-planner"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}
