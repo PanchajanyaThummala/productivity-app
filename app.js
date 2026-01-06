@@ -585,19 +585,49 @@ function resetDay() {
             task.completedToday = false;
             task.timeSpent = 0;
         });
-        saveData();
+
+        // Save locally
+        saveDataLocally();
+
+        // Sync reset to Firebase
+        if (syncEnabled) {
+            const dailyLog = JSON.parse(localStorage.getItem(STORAGE_KEYS.DAILY_LOG) || '{}');
+            syncToFirebase({
+                tasks: appState.tasks,
+                dailyLog: dailyLog
+            });
+        }
+
         renderTasks();
         renderTimeline();
         updateAnalytics();
         updateProductivityScore();
-        showNotification('Day Reset', 'Your progress for today has been reset.');
+        showNotification('Day Reset ✨', 'Your progress for today has been reset.');
     }
 }
 
 function clearAllData() {
-    if (confirm('This will delete all your data. Are you sure?')) {
+    if (confirm('⚠️ This will delete ALL your data including sync settings. Are you sure?')) {
+        const savedPin = localStorage.getItem('userSyncPin');
+
+        // Clear Firebase data if syncing
+        if (syncEnabled && savedPin) {
+            // Clear the user's data in Firebase
+            const userRef = firebase.database().ref(`users/pin_${savedPin}`);
+            userRef.remove().then(() => {
+                console.log('Firebase data cleared');
+            }).catch((error) => {
+                console.error('Error clearing Firebase data:', error);
+            });
+        }
+
+        // Clear all local storage
         localStorage.clear();
-        location.reload();
+
+        // Reload to show PIN modal again
+        setTimeout(() => {
+            location.reload();
+        }, 300);
     }
 }
 
