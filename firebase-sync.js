@@ -1,13 +1,13 @@
 // Firebase Configuration
 // This is a public config - safe to expose in client-side code
 const firebaseConfig = {
-    apiKey: "AIzaSyBX8vM9K_Hp3QzYzxJW8vQ7NW5L8ZzKJ0k",
-    authDomain: "productivity-app-sync.firebaseapp.com",
-    databaseURL: "https://productivity-app-sync-default-rtdb.firebaseio.com",
-    projectId: "productivity-app-sync",
-    storageBucket: "productivity-app-sync.appspot.com",
-    messagingSenderId: "123456789",
-    appId: "1:123456789:web:abcdef123456"
+    apiKey: "AIzaSyBHFEMaU6UAHQ_CC6My6_X_UbNo84e5vAU",
+    authDomain: "productivity-app-sync-8ffbb.firebaseapp.com",
+    databaseURL: "https://productivity-app-sync-8ffbb-default-rtdb.firebaseio.com",
+    projectId: "productivity-app-sync-8ffbb",
+    storageBucket: "productivity-app-sync-8ffbb.firebasestorage.app",
+    messagingSenderId: "671515256684",
+    appId: "1:671515256684:web:1c4a0cfb784aebb03b7549"
 };
 
 // Initialize Firebase
